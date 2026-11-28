@@ -1,0 +1,80 @@
+---
+title: "Did hard coral cover fall on the same reefs?"
+subtitle: "Capricorn Bunker sector, Great Barrier Reef · A matched-reef review of AIMS reporting years 2024–2026"
+output:
+  html_document:
+    self_contained: true
+    css: report.css
+---
+
+```{r setup,include=FALSE}
+knitr::opts_chunk$set(echo=FALSE,error=FALSE,dpi=140,fig.width=8,fig.height=4.6)
+source("analysis.R",local=TRUE)
+f <- function(x) sprintf("%.1f",x)
+drop <- -mean(wide$change_24_26)
+```
+
+## Monitoring decision
+
+Hard coral cover fell in both intervals on **`r sum(wide$change_24_25<0 & wide$change_25_26<0)` of `r nrow(wide)` repeatedly surveyed reefs**. Mean cover on those reefs moved from **`r f(annual$panel_mean[1])`%** in reporting year 2024 to **`r f(annual$panel_mean[2])`%** in 2025 and **`r f(annual$panel_mean[3])`%** in 2026. Including two additional reefs in the final year changes its mean by only **`r sprintf("%.2f",abs(annual$all_mean[3]-annual$panel_mean[3]))` percentage points**. Changing reef coverage explains little of the measured fall for this sector and period.
+
+Retain the eight repeat-survey reefs as a comparison group on the next round. One Tree Island and Erskine Island offer a useful contrast for follow-up because they had the largest and smallest endpoint declines in the group. Review disturbance histories and observation dates at both before assigning a cause.
+
+## Site selection and measurement
+
+The sampling frame comprises every LTMP reef listed in sector CB in the AIMS Reef Monitoring inventory snapshot retrieved on 28 November 2026. We selected the three completed reporting years 2024–2026. We used the dashboard's reef-wide manta-tow hard-coral series (HC) and multiplied its mean estimate by 100. Each reef carries equal weight, irrespective of reef area or tow count. This produces a descriptive mean for monitored reefs; AIMS regional and sector model estimates can use different aggregation methods.
+
+The API supplies a reporting year and a separate decimal survey date. For example, Broomfield Reef's 2026 reporting-year record has a survey date in 2025. All figures use reporting years. This study uses published reef-level estimates, with one record per reef and reporting year after filtering. Tow-level observations and the causes of coral mortality are outside this dataset.
+
+```{r annual}
+knitr::kable(annual,digits=1,row.names=FALSE,col.names=c("Report year","Reefs observed",
+ "All observed mean (%)","Repeat reefs","Repeat mean (%)","Repeat median (%)"))
+```
+
+Boult Reef and North Island had a 2026 estimate but lacked 2024 and 2025 estimates in the selected series. Their earlier cells remain empty in the audit. Assigning zero to those cells would imply surveys with no live hard coral and would distort the baseline.
+
+## Trajectories across repeated reefs
+
+```{r track,fig.cap="Figure 1. Each thin line follows one reef across all three reporting years. The bold line is the equal-reef mean. Values are cover estimates in percent."}
+par(mar=c(4.4,4.6,1,1),las=1)
+plot(range(years),c(0,70),type="n",xaxt="n",xlab="AIMS reporting year",
+ ylab="Hard coral cover (%)")
+axis(1,years,years)
+abline(h=seq(0,70,10),col="grey92")
+for (name in wide$reef) {
+  d <- panel[panel$reef==name,]
+  d <- d[order(d$year),]
+  lines(d$year,d$cover,type="o",pch=16,col="#87ABA9",lwd=1.4,cex=.65)
+}
+lines(years,annual$panel_mean,type="o",pch=19,lwd=3,col="#133F49")
+```
+
+The first interval accounted for `r f(-diff(annual$panel_mean)[1])` percentage points of mean loss. The second accounted for `r f(-diff(annual$panel_mean)[2])`. Individual trajectories varied. Hoskyn Island fell by `r f(-wide$change_24_25[wide$reef=="Hoskyn Island"])` points in the first interval and by only `r f(-wide$change_25_26[wide$reef=="Hoskyn Island"])` in the second. Its smaller second change describes two point estimates; it is insufficient evidence of ecological stabilisation.
+
+## Which reefs drove the mean?
+
+```{r change,fig.height=4.6,fig.cap="Figure 2. Difference in percentage points from 2024 to 2026 for each repeat-survey reef. The dashed line marks the mean paired change."}
+par(mar=c(4.4,10,.8,1),las=1)
+y <- seq_len(nrow(wide))
+plot(wide$change_24_26,y,yaxt="n",ylim=rev(range(y)+c(-.45,.45)),xlim=c(-52,0),
+ xlab="Change in hard coral cover (percentage points)",ylab="",type="n")
+axis(2,y,wide$reef,tick=FALSE,cex.axis=.82)
+segments(wide$change_24_26,y,0,y,col="#C9DAD7",lwd=3)
+points(wide$change_24_26,y,pch=19,col="#116967")
+abline(v=-drop,lty=2,col="#80553B")
+```
+
+The mean paired loss was `r f(drop)` percentage points, equivalent to `r f(100*drop/annual$panel_mean[1])`% of the initial group mean. Leaving out each reef in turn gave mean losses of `r f(min(-loo$mean_change))` to `r f(max(-loo$mean_change))` points. The direction persisted across all eight omissions. This range tests sensitivity to site inclusion; reef-level estimation uncertainty and spatial dependence would require a different analysis.
+
+## What to investigate on the next visit
+
+One Tree Island lost `r f(-wide$change_24_26[1])` percentage points over the two intervals. Erskine Island lost `r f(-tail(wide$change_24_26,1))`. Pair repeat manta-tow coverage with detail on coral community composition, bleaching severity, physical damage and crown-of-thorns observations to examine competing explanations. Use Boult Reef and North Island to extend spatial coverage; a second observation in a later cycle would also permit a new within-reef comparison.
+
+AIMS documented heat stress, cyclones and crown-of-thorns impacts across the wider GBR during this period. These regional observations provide context. The eight trajectories here cannot partition those effects at individual reefs. A consistent direction across reefs also provides no design-based uncertainty interval for the entire Capricorn Bunker sector.
+
+## Data, audit and attribution
+
+Australian Institute of Marine Science, Long-Term Monitoring Program, *Reef Monitoring* dashboard and data service, DOI 10.25845/5c09bc4ff315c. Accessed 28 November 2026. This independent analysis converts published proportions to percentages, matches survey years and calculates new equal-reef summaries. [Sector dashboard](https://apps.aims.gov.au/reef-monitoring/sector/CB/manta) · [Data service](https://api.aims.gov.au/data-v2.0/10.25845/5c09bc4ff315c/reef) · [AIMS 2024–25 monitoring report](https://www.aims.gov.au/sites/default/files/2025-08/AIMS_LTMP_Report_GBR_coral_status_2024_2025_final_web.pdf).
+
+The project includes the frozen API responses, the full reef-by-year coverage grid, paired changes and eight omission checks. The analysis verifies unique reef-year records, valid cover bounds and agreement between the mean paired difference and the difference of fixed-panel means.
+
