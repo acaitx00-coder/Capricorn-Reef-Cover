@@ -1,5 +1,6 @@
 ---
 title: "Did hard coral cover fall on the same reefs?"
+author: "Kacey Cheng"
 subtitle: "Capricorn Bunker sector, Great Barrier Reef · A matched-reef review of AIMS reporting years 2024–2026"
 output:
   html_document:
@@ -22,7 +23,7 @@ Retain the eight repeat-survey reefs as a comparison group on the next round. On
 
 ## Site selection and measurement
 
-The sampling frame comprises every LTMP reef listed in sector CB in the AIMS Reef Monitoring inventory snapshot retrieved on 28 November 2026. We selected the three completed reporting years 2024–2026. We used the dashboard's reef-wide manta-tow hard-coral series (HC) and multiplied its mean estimate by 100. Each reef carries equal weight, irrespective of reef area or tow count. This produces a descriptive mean for monitored reefs; AIMS regional and sector model estimates can use different aggregation methods.
+The sampling frame comprises every LTMP reef listed in sector CB in the AIMS Reef Monitoring inventory snapshot retrieved on 28 November 2026. I selected the three completed reporting years 2024–2026. I used the dashboard's reef-wide manta-tow hard-coral series (HC) and multiplied its mean estimate by 100. Each reef carries equal weight, irrespective of reef area or tow count. This produces a descriptive mean for monitored reefs; AIMS regional and sector model estimates can use different aggregation methods.
 
 The API supplies a reporting year and a separate decimal survey date. For example, Broomfield Reef's 2026 reporting-year record has a survey date in 2025. All figures use reporting years. This study uses published reef-level estimates, with one record per reef and reporting year after filtering. Tow-level observations and the causes of coral mortality are outside this dataset.
 

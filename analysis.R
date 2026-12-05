@@ -1,4 +1,4 @@
-# All paths are relative to the project. Source this file from ReefCover.Rproj.
+# All paths are relative to the project. Source this file from Capricorn-Reef-Cover.Rproj.
 inventory <- jsonlite::fromJSON("data/reef_inventory.json")
 sites <- unique(subset(inventory, a_sector=="CB" & p_code=="LTMP",
                        select=c(aims_reef_name, latitude, longitude)))
